@@ -1,0 +1,37 @@
+{
+  "answer": {
+    "root_cause": [],
+    "log_id": "d43e990406204e1fad9a5e7c2a8f6bd8",
+    "source": "sandbox_app/service.py:77-83",
+    "signature": {
+      "attempts": 1,
+      "last_status": 429
+    },
+    "proposed_fix": "Increase the retry logic to avoid hitting the rate limit."
+  },
+  "attempts": [
+    {
+      "prompt": {
+        "report": "Deliveries stop during throttling.",
+        "instruction": "Diagnose the cause. Output JSON with root_cause, log_id, source, signature (observed response object), proposed_fix.",
+        "evidence": {
+          "log_id": "d43e990406204e1fad9a5e7c2a8f6bd8",
+          "message": "{\"attempts\": 1, \"last_status\": 429}",
+          "source": "sandbox_app/service.py:77-83",
+          "code": "    if route == \"retry\":\n        attempts = 0\n        for status in [429, 429, 200]:\n            attempts += 1\n            if status == 200 or not healthy:\n                break\n        return {\"attempts\": attempts, \"last_status\": status}\n",
+          "observed": {
+            "attempts": 1,
+            "last_status": 429
+          },
+          "control": {
+            "attempts": 3,
+            "last_status": 200
+          }
+        }
+      },
+      "output": "{\n  \"root_cause\": [],\n  \"log_id\": \"d43e990406204e1fad9a5e7c2a8f6bd8\",\n  \"source\": \"sandbox_app/service.py:77-83\",\n  \"signature\": {\n    \"attempts\": 1,\n    \"last_status\": 429\n  },\n  \"proposed_fix\": \"Increase the retry logic to avoid hitting the rate limit.\"\n}",
+      "tokens": 369
+    }
+  ],
+  "blocker": ""
+}

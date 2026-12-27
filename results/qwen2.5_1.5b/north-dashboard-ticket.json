@@ -1,0 +1,14 @@
+{
+  "answer": {},
+  "attempts": [
+    {
+      "prompt": {
+        "report": "Large dashboards load slowly.",
+        "instruction": "Diagnose the cause. Output JSON with root_cause, log_id, source, signature (observed response object), proposed_fix."
+      },
+      "error": "Error code: 500 - {'error': {'message': 'prediction aborted, token repeat limit reached', 'type': 'api_error', 'param': None, 'code': None}}",
+      "tokens": null
+    }
+  ],
+  "blocker": "Model failed to finish generation"
+}

@@ -1,0 +1,39 @@
+{
+  "answer": {
+    "root_cause": {
+      "type": "illegal_argument_exception",
+      "reason": "Payload lengths change during delivery."
+    },
+    "log_id": "north/json-format",
+    "source": "sandbox_app/service.py:54-58",
+    "signature": {
+      "input_bytes": 14,
+      "output_bytes": 13
+    },
+    "proposed_fix": "Ensure that the payload length is consistent throughout the delivery process."
+  },
+  "attempts": [
+    {
+      "prompt": {
+        "report": "Payload lengths change during delivery.",
+        "instruction": "Diagnose the cause. Output JSON with root_cause, log_id, source, signature (observed response object), proposed_fix.",
+        "evidence": {
+          "log_id": "north/json-format",
+          "source": "sandbox_app/service.py:54-58",
+          "code": "    if route == \"json-format\":\n        import json\n        raw = '{\"amount\": 15}'\n        output = raw if healthy else json.dumps(json.loads(raw), separators=(\",\", \":\"))\n        return {\"input_bytes\": len(raw), \"output_bytes\": len(output)}\n",
+          "observed": {
+            "input_bytes": 14,
+            "output_bytes": 13
+          },
+          "control": {
+            "input_bytes": 14,
+            "output_bytes": 14
+          }
+        }
+      },
+      "output": "{\n  \"root_cause\": {\n    \"type\": \"illegal_argument_exception\",\n    \"reason\": \"Payload lengths change during delivery.\"\n  },\n  \"log_id\": \"north/json-format\",\n  \"source\": \"sandbox_app/service.py:54-58\",\n  \"signature\": {\n    \"input_bytes\": 14,\n    \"output_bytes\": 13\n  },\n  \"proposed_fix\": \"Ensure that the payload length is consistent throughout the delivery process.\"\n}",
+      "tokens": 314
+    }
+  ],
+  "blocker": ""
+}

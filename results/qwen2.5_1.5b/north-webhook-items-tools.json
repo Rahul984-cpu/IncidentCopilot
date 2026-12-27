@@ -1,0 +1,36 @@
+{
+  "answer": {
+    "root_cause": [],
+    "log_id": "north/webhook-items",
+    "source": "sandbox_app/service.py:23-25",
+    "signature": {
+      "sent": 30,
+      "received": 25
+    },
+    "proposed_fix": "Ensure that the service correctly handles and returns all items in the list."
+  },
+  "attempts": [
+    {
+      "prompt": {
+        "report": "Orders arrive with missing items.",
+        "instruction": "Diagnose the cause. Output JSON with root_cause, log_id, source, signature (observed response object), proposed_fix.",
+        "evidence": {
+          "log_id": "north/webhook-items",
+          "source": "sandbox_app/service.py:23-25",
+          "code": "    if route == \"webhook-items\":\n        items = list(range(30))\n        return {\"sent\": len(items), \"received\": len(items if healthy else items[:25])}\n",
+          "observed": {
+            "sent": 30,
+            "received": 25
+          },
+          "control": {
+            "sent": 30,
+            "received": 30
+          }
+        }
+      },
+      "output": "{\n  \"root_cause\": [],\n  \"log_id\": \"north/webhook-items\",\n  \"source\": \"sandbox_app/service.py:23-25\",\n  \"signature\": {\n    \"sent\": 30,\n    \"received\": 25\n  },\n  \"proposed_fix\": \"Ensure that the service correctly handles and returns all items in the list.\"\n}",
+      "tokens": 267
+    }
+  ],
+  "blocker": ""
+}

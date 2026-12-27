@@ -1,0 +1,37 @@
+{
+  "answer": {
+    "root_cause": [],
+    "log_id": "c320e1db86b1477986df12179e4d904f",
+    "source": "sandbox_app/service.py:89-93",
+    "signature": {
+      "slug": "app-stage",
+      "valid": false
+    },
+    "proposed_fix": "Check the route parameter and ensure it matches the expected pattern. If the route is not healthy, set the pattern to a default one."
+  },
+  "attempts": [
+    {
+      "prompt": {
+        "report": "A staging label is rejected.",
+        "instruction": "Diagnose the cause. Output JSON with root_cause, log_id, source, signature (observed response object), proposed_fix.",
+        "evidence": {
+          "log_id": "c320e1db86b1477986df12179e4d904f",
+          "message": "{\"slug\": \"app-stage\", \"valid\": false}",
+          "source": "sandbox_app/service.py:89-93",
+          "code": "    if route == \"slug\":\n        import re\n        pattern = r\"[a-z-]+\" if healthy else r\"[a-z]+\"\n        return {\"slug\": \"app-stage\", \"valid\": bool(re.fullmatch(pattern, \"app-stage\"))}\n    raise KeyError(route)\n",
+          "observed": {
+            "slug": "app-stage",
+            "valid": false
+          },
+          "control": {
+            "slug": "app-stage",
+            "valid": true
+          }
+        }
+      },
+      "output": "{\n  \"root_cause\": [],\n  \"log_id\": \"c320e1db86b1477986df12179e4d904f\",\n  \"source\": \"sandbox_app/service.py:89-93\",\n  \"signature\": {\n    \"slug\": \"app-stage\",\n    \"valid\": false\n  },\n  \"proposed_fix\": \"Check the route parameter and ensure it matches the expected pattern. If the route is not healthy, set the pattern to a default one.\"\n}",
+      "tokens": 362
+    }
+  ],
+  "blocker": ""
+}

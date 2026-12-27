@@ -1,0 +1,38 @@
+{
+  "answer": {
+    "root_cause": [],
+    "log_id": "20e8d1344b72445d87383735fbfdf4aa",
+    "source": "sandbox_app/service.py:39-42",
+    "signature": {
+      "export_date": "2026-12-20",
+      "included": false
+    },
+    "proposed_fix": "Ensure that the `export_date` is correctly set to the current date and time before checking the `included` flag."
+  },
+  "attempts": [
+    {
+      "prompt": {
+        "report": "An overnight order disappeared.",
+        "instruction": "Diagnose the cause. Output JSON with root_cause, log_id, source, signature (observed response object), proposed_fix.",
+        "evidence": {
+          "log_id": "20e8d1344b72445d87383735fbfdf4aa",
+          "message": "{\"export_date\": \"2026-12-20\", \"included\": false}",
+          "source": "sandbox_app/service.py:39-42",
+          "code": "    if route == \"export\":\n        stamp = datetime.fromisoformat(\"2026-12-21T01:00:00+05:30\")\n        day = stamp.astimezone(timezone.utc).date() if healthy else stamp.date()\n        return {\"export_date\": \"2026-12-20\", \"included\": str(day) == \"2026-12-20\"}\n",
+          "observed": {
+            "export_date": "2026-12-20",
+            "included": false
+          },
+          "control": {
+            "export_date": "2026-12-20",
+            "included": true
+          }
+        },
+        "previous_resolution": []
+      },
+      "output": "{\n  \"root_cause\": [],\n  \"log_id\": \"20e8d1344b72445d87383735fbfdf4aa\",\n  \"source\": \"sandbox_app/service.py:39-42\",\n  \"signature\": {\n    \"export_date\": \"2026-12-20\",\n    \"included\": false\n  },\n  \"proposed_fix\": \"Ensure that the `export_date` is correctly set to the current date and time before checking the `included` flag.\"\n}",
+      "tokens": 434
+    }
+  ],
+  "blocker": ""
+}

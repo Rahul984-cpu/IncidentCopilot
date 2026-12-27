@@ -1,0 +1,36 @@
+{
+  "answer": {
+    "root_cause": [],
+    "log_id": "north/currency",
+    "source": "sandbox_app/service.py:59-60",
+    "signature": {
+      "currency": "JPY",
+      "display": 15.0
+    },
+    "proposed_fix": "Update the logic to correctly handle the currency and display values."
+  },
+  "attempts": [
+    {
+      "prompt": {
+        "report": "Japanese totals look too small.",
+        "instruction": "Diagnose the cause. Output JSON with root_cause, log_id, source, signature (observed response object), proposed_fix.",
+        "evidence": {
+          "log_id": "north/currency",
+          "source": "sandbox_app/service.py:59-60",
+          "code": "    if route == \"currency\":\n        return {\"currency\": \"JPY\", \"display\": 1500 if healthy else 1500 / 100}\n",
+          "observed": {
+            "currency": "JPY",
+            "display": 15.0
+          },
+          "control": {
+            "currency": "JPY",
+            "display": 1500
+          }
+        }
+      },
+      "output": "{\n  \"root_cause\": [],\n  \"log_id\": \"north/currency\",\n  \"source\": \"sandbox_app/service.py:59-60\",\n  \"signature\": {\n    \"currency\": \"JPY\",\n    \"display\": 15.0\n  },\n  \"proposed_fix\": \"Update the logic to correctly handle the currency and display values.\"\n}",
+      "tokens": 265
+    }
+  ],
+  "blocker": ""
+}

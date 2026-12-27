@@ -1,0 +1,37 @@
+{
+  "answer": {
+    "root_cause": [],
+    "log_id": "04598135f51f4eeda4d6035b1e86fd0b",
+    "source": "sandbox_app/service.py:29-34",
+    "signature": {
+      "attempts": 2,
+      "invoices": 2
+    },
+    "proposed_fix": "Ensure that the route parameter is correctly set and that the logic for inserting invoices is properly implemented."
+  },
+  "attempts": [
+    {
+      "prompt": {
+        "report": "Retrying checkout duplicates invoices.",
+        "instruction": "Diagnose the cause. Output JSON with root_cause, log_id, source, signature (observed response object), proposed_fix.",
+        "evidence": {
+          "log_id": "04598135f51f4eeda4d6035b1e86fd0b",
+          "message": "{\"attempts\": 2, \"invoices\": 2}",
+          "source": "sandbox_app/service.py:29-34",
+          "code": "    if route == \"invoice\":\n        for key in [\"invoice-1\", \"invoice-1\"]:\n            if healthy and db.execute(\"SELECT 1 FROM deliveries WHERE key=?\", (key,)).fetchone():\n                continue\n            db.execute(\"INSERT INTO deliveries VALUES (?)\", (key,))\n        return {\"attempts\": 2, \"invoices\": db.execute(\"SELECT count(*) FROM deliveries\").fetchone()[0]}\n",
+          "observed": {
+            "attempts": 2,
+            "invoices": 2
+          },
+          "control": {
+            "attempts": 2,
+            "invoices": 1
+          }
+        }
+      },
+      "output": "{\n  \"root_cause\": [],\n  \"log_id\": \"04598135f51f4eeda4d6035b1e86fd0b\",\n  \"source\": \"sandbox_app/service.py:29-34\",\n  \"signature\": {\n    \"attempts\": 2,\n    \"invoices\": 2\n  },\n  \"proposed_fix\": \"Ensure that the route parameter is correctly set and that the logic for inserting invoices is properly implemented.\"\n}",
+      "tokens": 389
+    }
+  ],
+  "blocker": ""
+}

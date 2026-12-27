@@ -1,0 +1,37 @@
+{
+  "answer": {
+    "root_cause": [],
+    "log_id": "1eb8626a67964742939d0f6c053e5f33",
+    "source": "sandbox_app/service.py:84-88",
+    "signature": {
+      "stock": 3,
+      "display": 8
+    },
+    "proposed_fix": "Update the logic in the `cache` route to correctly update the `stock` and `display` values."
+  },
+  "attempts": [
+    {
+      "prompt": {
+        "report": "Stock numbers do not refresh.",
+        "instruction": "Diagnose the cause. Output JSON with root_cause, log_id, source, signature (observed response object), proposed_fix.",
+        "evidence": {
+          "log_id": "1eb8626a67964742939d0f6c053e5f33",
+          "message": "{\"display\": 8, \"stock\": 3}",
+          "source": "sandbox_app/service.py:84-88",
+          "code": "    if route == \"cache\":\n        catalog = {\"stock\": 8}\n        cached = catalog.copy()\n        catalog[\"stock\"] = 3\n        return {\"stock\": catalog[\"stock\"], \"display\": catalog[\"stock\"] if healthy else cached[\"stock\"]}\n",
+          "observed": {
+            "stock": 3,
+            "display": 8
+          },
+          "control": {
+            "stock": 3,
+            "display": 3
+          }
+        }
+      },
+      "output": "{\n  \"root_cause\": [],\n  \"log_id\": \"1eb8626a67964742939d0f6c053e5f33\",\n  \"source\": \"sandbox_app/service.py:84-88\",\n  \"signature\": {\n    \"stock\": 3,\n    \"display\": 8\n  },\n  \"proposed_fix\": \"Update the logic in the `cache` route to correctly update the `stock` and `display` values.\"\n}",
+      "tokens": 359
+    }
+  ],
+  "blocker": ""
+}

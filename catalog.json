@@ -1,0 +1,62 @@
+{
+  "webhook-items": [
+    "Orders arrive with missing items.",
+    "The serializer limits arrays to 25 items."
+  ],
+  "region": [
+    "European jobs stopped routing.",
+    "The routing list omits eu."
+  ],
+  "invoice": [
+    "Retrying checkout duplicates invoices.",
+    "The handler inserts a second delivery for the same key."
+  ],
+  "billing": [
+    "A new customer is absent from billing.",
+    "The inner join excludes tenants with a null profile."
+  ],
+  "export": [
+    "An overnight order disappeared.",
+    "The export compares local dates to a UTC reporting date."
+  ],
+  "quota": [
+    "Normal traffic is throttled.",
+    "Parsing the rpm suffix falls back to a limit of five."
+  ],
+  "import": [
+    "Blank coupons break import.",
+    "The importer calls strip on a null discount."
+  ],
+  "json-format": [
+    "Payload lengths change during delivery.",
+    "JSON reserialization changes the byte representation."
+  ],
+  "currency": [
+    "Japanese totals look too small.",
+    "The formatter divides a zero-decimal amount by 100."
+  ],
+  "pagination": [
+    "Orders repeat on the third page.",
+    "The third page reuses the second page offset."
+  ],
+  "clock": [
+    "Scheduled times are far in the future.",
+    "The producer writes milliseconds into a seconds field."
+  ],
+  "dashboard": [
+    "Large dashboards load slowly.",
+    "An extra query runs for every order."
+  ],
+  "retry": [
+    "Deliveries stop during throttling.",
+    "The retry loop exits on the first 429."
+  ],
+  "cache": [
+    "Stock numbers do not refresh.",
+    "Inventory updates leave the cached stock unchanged."
+  ],
+  "slug": [
+    "A staging label is rejected.",
+    "The validation pattern omits hyphens."
+  ]
+}

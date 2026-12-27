@@ -1,0 +1,37 @@
+{
+  "answer": {
+    "root_cause": [],
+    "log_id": "d03e589a30614b139c2a7b0cb89f77ee",
+    "source": "sandbox_app/service.py:47-53",
+    "signature": {
+      "status": 500,
+      "error": "AttributeError"
+    },
+    "proposed_fix": "Ensure that the `discount` variable is properly initialized and not empty before attempting to strip and convert it to uppercase."
+  },
+  "attempts": [
+    {
+      "prompt": {
+        "report": "Blank coupons break import.",
+        "instruction": "Diagnose the cause. Output JSON with root_cause, log_id, source, signature (observed response object), proposed_fix.",
+        "evidence": {
+          "log_id": "d03e589a30614b139c2a7b0cb89f77ee",
+          "message": "{\"error\": \"AttributeError\", \"status\": 500}",
+          "source": "sandbox_app/service.py:47-53",
+          "code": "    if route == \"import\":\n        discount = \"\" if healthy else None\n        try:\n            discount.strip().upper()\n            return {\"status\": 200}\n        except AttributeError as error:\n            return {\"status\": 500, \"error\": type(error).__name__}\n",
+          "observed": {
+            "status": 500,
+            "error": "AttributeError"
+          },
+          "control": {
+            "status": 200
+          }
+        },
+        "previous_resolution": []
+      },
+      "output": "{\n  \"root_cause\": [],\n  \"log_id\": \"d03e589a30614b139c2a7b0cb89f77ee\",\n  \"source\": \"sandbox_app/service.py:47-53\",\n  \"signature\": {\n    \"status\": 500,\n    \"error\": \"AttributeError\"\n  },\n  \"proposed_fix\": \"Ensure that the `discount` variable is properly initialized and not empty before attempting to strip and convert it to uppercase.\"\n}",
+      "tokens": 371
+    }
+  ],
+  "blocker": ""
+}

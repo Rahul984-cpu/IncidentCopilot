@@ -1,0 +1,12 @@
+{
+  "webhook-items": "Our second tenant posted thirty order lines, but the receiver only displayed part of the batch.",
+  "region": "Background tasks are stuck for a newly onboarded EU tenant.",
+  "invoice": "Our client retried a slow checkout and accounting now sees two invoices.",
+  "billing": "We provisioned an enterprise account this morning and the billing report still omits it.",
+  "export": "The UTC report skips a sale entered just after local midnight.",
+  "quota": "The sixth request gets throttled even though our plan allows hundreds per minute.",
+  "import": "A spreadsheet with an empty promotion column stops the importer.",
+  "json-format": "The receiver records a different byte count for a delivery than the sender.",
+  "currency": "A yen-priced order appears two decimal places too small.",
+  "pagination": "When we click Next twice the same ten orders appear again."
+}
